@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [2.0.1-fork.4] - 2026-12-02
+
+### Documentation
+
+- Update the readme’s Contributing section to link to `chagent` and the changelog, and simplify the guidance on unsolicited pull requests.
+
+### Maintenance
+
+- Update `@kitschpatrol/shared-config` to `^8.15.0` and `stylelint-config-standard-scss` to `^18.0.0` for Stylelint 18. Update `@kitschpatrol/chagent` to `^0.8.0` and refresh Vite, Vitest, and Sass.
+- Update pnpm to 12.25.1 and remove the expired release-age exception for `@kitschpatrol/chagent` 0.6.0.
+- Remove local CSpell, ESLint, and Knip overrides now covered by shared defaults, and switch the image test helpers to options objects to satisfy the updated ESLint rules.
+
 ## [2.0.1-fork.3] - 2026-12-02
 
 ### Maintenance
@@ -248,3 +262,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [2.0.1-fork.1]: https://github.com/kitschpatrol/tweakpane-plugin-image/compare/2.0.1-beta.8...2.0.1-fork.1
 [2.0.1-fork.2]: https://github.com/kitschpatrol/tweakpane-plugin-image/compare/2.0.1-fork.1...2.0.1-fork.2
 [2.0.1-fork.3]: https://github.com/kitschpatrol/tweakpane-plugin-image/compare/2.0.1-fork.2...2.0.1-fork.3
+[2.0.1-fork.4]: https://github.com/kitschpatrol/tweakpane-plugin-image/compare/2.0.1-fork.3...2.0.1-fork.4
