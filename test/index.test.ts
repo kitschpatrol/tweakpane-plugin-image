@@ -12,7 +12,10 @@ function createPng(name = 'a.png'): File {
 	return new File(['png'], name, { type: 'image/png' })
 }
 
-function createDataTransfer(files: File[] = [], data: Record<string, string> = {}) {
+function createDataTransfer({
+	data = {},
+	files = [],
+}: { data?: Record<string, string>; files?: File[] } = {}) {
 	const store = new Map(Object.entries(data))
 	return {
 		files,
@@ -44,7 +47,7 @@ describe('image plugin', () => {
 		vi.restoreAllMocks()
 	})
 
-	function setup(value: unknown = 'placeholder', options: Record<string, unknown> = {}) {
+	function setup({ value = 'placeholder', ...options }: Record<string, unknown> = {}) {
 		pane ??= new Pane()
 		pane.registerPlugin(plugin)
 		const params: { value: unknown } = { value }
@@ -117,7 +120,7 @@ describe('image plugin', () => {
 	})
 
 	it('applies the extensions and image fit params', () => {
-		const { image, input } = setup('placeholder', { extensions: ['.webp'], imageFit: 'contain' })
+		const { image, input } = setup({ extensions: ['.webp'], imageFit: 'contain' })
 		expect(input.type).toBe('file')
 		expect(input.accept).toBe('.webp')
 		expect(image.classList.contains('tp-imgv_image_contain')).toBe(true)
@@ -130,7 +133,7 @@ describe('image plugin', () => {
 	})
 
 	it('shows the placeholder until the image loads', () => {
-		const { image, isImageShown, isPlaceholderShown } = setup(source)
+		const { image, isImageShown, isPlaceholderShown } = setup({ value: source })
 		expect(image.getAttribute('src')).toBe(source)
 		expect(isPlaceholderShown()).toBe(true)
 		image.dispatchEvent(new Event('load'))
@@ -144,7 +147,7 @@ describe('image plugin', () => {
 	})
 
 	it('keeps the placeholder when a stale load fires after the image was cleared', () => {
-		const { binding, image, isImageShown, isPlaceholderShown, params } = setup(source)
+		const { binding, image, isImageShown, isPlaceholderShown, params } = setup({ value: source })
 		image.dispatchEvent(new Event('load'))
 		expect(isImageShown()).toBe(true)
 
@@ -163,7 +166,7 @@ describe('image plugin', () => {
 	})
 
 	it('shows each new image once it loads', () => {
-		const { binding, image, isImageShown, params } = setup(source)
+		const { binding, image, isImageShown, params } = setup({ value: source })
 		params.value = otherSource
 		binding.refresh()
 		params.value = source
@@ -197,7 +200,7 @@ describe('image plugin', () => {
 		['a number', 42],
 		['an object without a source', { url: source }],
 	])('keeps %s unchanged on refresh and shows the placeholder', (_label, value) => {
-		const { binding, image, isPlaceholderShown, params } = setup(source)
+		const { binding, image, isPlaceholderShown, params } = setup({ value: source })
 		image.dispatchEvent(new Event('load'))
 		params.value = value
 		binding.refresh()
@@ -240,7 +243,7 @@ describe('image plugin', () => {
 	it('writes a dropped file as an image and clears the dragging state', () => {
 		const { params, root } = setup()
 		root.dispatchEvent(createDragEvent('dragover'))
-		const drop = createDragEvent('drop', createDataTransfer([createPng('dropped.png')]))
+		const drop = createDragEvent('drop', createDataTransfer({ files: [createPng('dropped.png')] }))
 		root.dispatchEvent(drop)
 		expect(drop.defaultPrevented).toBe(true)
 		expect(params.value).toBeInstanceOf(HTMLImageElement)
@@ -250,14 +253,14 @@ describe('image plugin', () => {
 
 	it('writes a dropped URL as an image', () => {
 		const { image, params, root } = setup()
-		root.dispatchEvent(createDragEvent('drop', createDataTransfer([], { url: source })))
+		root.dispatchEvent(createDragEvent('drop', createDataTransfer({ data: { url: source } })))
 		expect(params.value).toBeInstanceOf(HTMLImageElement)
 		expect((params.value as HTMLImageElement).src).toBe(source)
 		expect(image.getAttribute('src')).toBe(source)
 	})
 
 	it('copies an image dragged from another image binding', () => {
-		const first = setup(source)
+		const first = setup({ value: source })
 		const second = setup()
 		const dataTransfer = createDataTransfer()
 		first.image.dispatchEvent(createDragEvent('dragstart', dataTransfer))
@@ -271,7 +274,7 @@ describe('image plugin', () => {
 
 	it('falls back to the dropped URL when the dragged image is not in this document', () => {
 		const { params, root } = setup()
-		const dataTransfer = createDataTransfer([], { 'img-id': 'missing-image', url: source })
+		const dataTransfer = createDataTransfer({ data: { 'img-id': 'missing-image', url: source } })
 		root.dispatchEvent(createDragEvent('drop', dataTransfer))
 		expect(params.value).toBeInstanceOf(HTMLImageElement)
 		expect((params.value as HTMLImageElement).src).toBe(source)
@@ -282,7 +285,7 @@ describe('image plugin', () => {
 			// Keep the expected error out of the test output
 		})
 		const { changes, params, root } = setup()
-		const dataTransfer = createDataTransfer([], { 'img-id': 'missing-image' })
+		const dataTransfer = createDataTransfer({ data: { 'img-id': 'missing-image' } })
 		root.dispatchEvent(createDragEvent('drop', dataTransfer))
 		expect(params.value).toBe('placeholder')
 		expect(changes).toEqual([])
@@ -314,7 +317,7 @@ describe('image plugin', () => {
 
 	it('calls the click callback instead of opening the file picker', () => {
 		const clickCallback = vi.fn()
-		const { image, input, placeholder } = setup('placeholder', { clickCallback })
+		const { image, input, placeholder } = setup({ clickCallback })
 		const pickerClicks = vi.fn<(event: Event) => void>()
 		input.addEventListener('click', pickerClicks)
 		placeholder.click()
@@ -338,7 +341,7 @@ describe('image plugin', () => {
 		input.files = Object.assign(new FileList(), [createPng()])
 		input.dispatchEvent(new Event('change', { bubbles: true }))
 		root.dispatchEvent(createDragEvent('dragover'))
-		root.dispatchEvent(createDragEvent('drop', createDataTransfer([], { url: source })))
+		root.dispatchEvent(createDragEvent('drop', createDataTransfer({ data: { url: source } })))
 		expect(params.value).toBe('placeholder')
 		expect(root.classList.contains('tp-imgv_area_dragging')).toBe(false)
 		expect(binding.element.isConnected).toBe(false)
