@@ -2,8 +2,6 @@ import { eslintConfig } from '@kitschpatrol/eslint-config'
 
 export default eslintConfig(
 	{
-		// Chagent generates the changelog.
-		ignores: ['**/changelog.md'],
 		type: 'lib',
 	},
 	{
@@ -34,7 +32,7 @@ export default eslintConfig(
 		},
 	},
 	{
-		// Readme examples list options in documentation order.
+		// The readme example imports this package by name, which resolves only after a build.
 		files: ['readme.md/*.{js,ts}'],
 		rules: {
 			'import/no-unresolved': 'off',
