@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1-fork.3] - 2026-12-02
+
+### Maintenance
+
+- Update `@kitschpatrol/chagent` to `^0.6.0` and pnpm to 12.23.0, adding a release-age exception for chagent 0.6.0.
+- Update the dependency-update workflow's `kitschpatrol/github-action-skill-to-pr` action to v1.3.1.
+- Add `.claude/skills` alongside `.agents/skills` in pnpm's configured skill directories.
+
 ## [2.0.1-fork.2] - 2026-11-11
 
 ### Added
@@ -239,3 +247,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [2.0.1-beta.8]: https://github.com/kitschpatrol/tweakpane-plugin-image/compare/2.0.1-beta.7...2.0.1-beta.8
 [2.0.1-fork.1]: https://github.com/kitschpatrol/tweakpane-plugin-image/compare/2.0.1-beta.8...2.0.1-fork.1
 [2.0.1-fork.2]: https://github.com/kitschpatrol/tweakpane-plugin-image/compare/2.0.1-fork.1...2.0.1-fork.2
+[2.0.1-fork.3]: https://github.com/kitschpatrol/tweakpane-plugin-image/compare/2.0.1-fork.2...2.0.1-fork.3
