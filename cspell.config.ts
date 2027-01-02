@@ -1,5 +1,5 @@
 import { cspellConfig } from '@kitschpatrol/cspell-config'
 
 export default cspellConfig({
-	words: ['imgv', 'tpimg'],
+	words: ['imgv', 'napi', 'tombit', 'tpimg'],
 })
